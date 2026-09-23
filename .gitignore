@@ -1,0 +1,30 @@
+# Node / Vite
+node_modules/
+dist/
+*.log
+
+# Environment and secrets
+.env
+.env.*
+*.env
+application-local.properties
+application-secret.properties
+
+# Java / Maven
+target/
+*.class
+
+# Eclipse / Spring Tool Suite
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA
+.idea/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
