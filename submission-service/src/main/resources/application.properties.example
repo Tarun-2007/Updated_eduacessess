@@ -1,0 +1,11 @@
+spring.application.name=submission-service
+server.port=8093
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+spring.datasource.url=jdbc:postgresql://localhost:5432/eduassess2_submission
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+eureka.instance.hostname=localhost
+eureka.instance.prefer-ip-address=false
