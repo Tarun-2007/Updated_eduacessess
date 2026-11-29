@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
     if (!['STUDENT', 'ADMIN'].includes(next.role)) throw new Error(`The backend returned unsupported role "${next.role || 'unknown'}". Expected STUDENT or ADMIN.`);
     localStorage.setItem('eduassess_token', token); localStorage.setItem('eduassess_session', JSON.stringify(next)); setUser(next); return next;
   };
-  const register = async payload => { const role = String(payload.role || 'STUDENT').toUpperCase(); if (!['STUDENT', 'ADMIN'].includes(role)) throw new Error('Choose either STUDENT or ADMIN.'); await api.post('/auth-service/auth/register', { ...payload, role }); };
+  const register = async payload => { await api.post('/auth-service/auth/register', { name: payload.name, email: payload.email, password: payload.password }); };
   const logout = () => { localStorage.removeItem('eduassess_token'); localStorage.removeItem('eduassess_session'); setUser(null); };
   const value = useMemo(() => ({ user, login, register, logout, loading }), [user, loading]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
