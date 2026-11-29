@@ -1,0 +1,616 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-11-28T22:47:08.564Z",
+  "user_input": "Invoke and follow the clarifying-scenarios skill at .github/modernize/rearchitecture for this brownfield rewrite. Do not inspect source code yourself beyond what the skill requires; this task is only the clarification gate. The user has explicitly confirmed they own/have permission to reuse https://github.com/Tarun-2007/Eduacess_global.git (main), wants its Vite + Spring microservices architecture to replace the current app, and specifically selected migration of existing users, exams, attempts, and results. The user requests safe staging and preservation of existing workspace/data. Treat feasibility as risky due the cross-architecture migration and data movement; the user has already explicitly directed us to proceed as far as safely possible. Project facts: current workspace is a single Next.js 16 / React 19 / Drizzle / PostgreSQL application, about 5,490 source LOC; target README is described as Vite React dashboard and Spring services (Eureka, Auth, Exam, Submission, Evaluation, API Gateway). The local target repository/schema still needs worker inspection during execution. Classification: brownfield rewrite; target runtime versions unspecified; grouping not needed; interactive environment. Use the user's original request as userInput, including the confirmation and specific data-migration requirements.",
+  "title": "Next.js to Vite and Spring Microservices Rewrite",
+  "assessment_snapshot": {
+    "intro": "The clarification gate identified a full-stack brownfield rewrite with both frontend and backend scope:",
+    "bullets": [
+      "Current application: Next.js 16 / React 19 / Drizzle / PostgreSQL, approximately 5,490 source LOC",
+      "Target: Vite React dashboard plus Spring microservices including Eureka, Auth, Exam, Submission, Evaluation, and API Gateway",
+      "User explicitly selected migration of existing users, exams, attempts, and results and requires safe staging and workspace/data preservation",
+      "Target runtime versions and target repository/schema details remain unconfirmed"
+    ]
+  },
+  "proposed_outcome": "Stage a safe rewrite in a separate output location, preserve the current workspace and data, and migrate selected users, exams, attempts, and results into the confirmed Vite and Spring target architecture after worker-led schema mapping and validation.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "answered",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Target frontend framework",
+      "question": "Which target frontend framework and version should the rewrite use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Vite + React (worker selects compatible version)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Vite + React 19",
+          "label": "Vite + React 19"
+        },
+        {
+          "value": "Vite + React (worker selects compatible version)",
+          "label": "Vite + React (worker selects compatible version)"
+        },
+        {
+          "value": "Worker to assess target repository",
+          "label": "Worker to assess target repository"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "Component library",
+      "question": "What target component or UI library should the Vite React dashboard use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Worker assessment",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Worker assessment",
+          "label": "Worker assessment"
+        },
+        {
+          "value": "None / retain target repository conventions",
+          "label": "None / retain target repository conventions"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "Current UI references",
+      "question": "Provide screenshots, screen recordings, staging URLs, or paths that show the current UI to reproduce.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "The current UI is available in the existing EduAccess workspace. The application is a React/Next.js-based online examination platform with login, registration, student and admin dashboards, user management, exam management, question bank, submissions, evaluation, and results pages.\n\nCurrent local development URL: http://localhost:3000\n\nLoad-balanced staging URL: http://localhost:8081\n\nSource repository/workspace: Existing `updated eduaccess` project. Please inspect the existing frontend source, routes, components, screenshots and styles before making changes. Preserve existing functionality and improve the UI without replacing working features.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text",
+      "allow_other": false
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Design system source",
+      "question": "Which design system, Figma file, token file, or existing CSS/theme source should the rewrite match?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Use the existing project's CSS, Tailwind configuration, component styles, design tokens, and UI conventions as the primary design system source. Inspect the current repository to identify the existing design system and reuse it where possible. Maintain the EduAccess brand identity while improving consistency, typography, spacing, colors, cards, navigation, tables, forms, dashboards and responsive layouts. Do not introduce a completely unrelated design system.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility standard",
+      "question": "Which accessibility standard should the target dashboard meet?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": true,
+      "prefilled_value": "WCAG 2.1 AA",
+      "answer": {
+        "value": "WCAG 2.2 AA",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "Section 508",
+          "label": "Section 508"
+        },
+        {
+          "value": "None / not required",
+          "label": "None / not required"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser targets",
+      "question": "Which browser and runtime compatibility targets should be supported?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Modern evergreen",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": true,
+      "prefilled_value": "Modern evergreen",
+      "answer": {
+        "value": "Modern evergreen",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Modern evergreen",
+          "label": "Modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)"
+        },
+        {
+          "value": "Chrome only",
+          "label": "Chrome only"
+        },
+        {
+          "value": "Worker assessment",
+          "label": "Worker assessment"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive strategy",
+      "question": "What responsive or adaptive layout strategy should the dashboard use?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "Mobile-first",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": true,
+      "prefilled_value": "Mobile-first",
+      "answer": {
+        "value": "Mobile-first",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Mobile-first",
+          "label": "Mobile-first"
+        },
+        {
+          "value": "Desktop-only",
+          "label": "Desktop-only"
+        },
+        {
+          "value": "Match current layout exactly",
+          "label": "Match current layout exactly"
+        },
+        {
+          "value": "Existing breakpoints",
+          "label": "Use existing breakpoints detected from codebase"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Internationalization locales",
+      "question": "Which locales, if any, must the dashboard support?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "English (en-IN) as the primary locale. Keep the frontend architecture extensible for future Indian language support, but full translation/localization is not required in the initial implementation.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "Client state management",
+      "question": "Which client-side state management approach should the Vite frontend use?",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": "Minimal component state + server-state library",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Minimal component state + server-state library",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Minimal component state + server-state library",
+          "label": "Minimal component state + server-state library"
+        },
+        {
+          "value": "Preserve existing pattern",
+          "label": "Preserve existing pattern"
+        },
+        {
+          "value": "Worker assessment",
+          "label": "Worker assessment"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Frontend routing",
+      "question": "Which routing library or strategy should the Vite frontend use?",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": "React Router",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Target repository convention",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "React Router",
+          "label": "React Router"
+        },
+        {
+          "value": "TanStack Router",
+          "label": "TanStack Router"
+        },
+        {
+          "value": "Target repository convention",
+          "label": "Target repository convention"
+        },
+        {
+          "value": "Worker assessment",
+          "label": "Worker assessment"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Target backend framework",
+      "question": "Which Spring framework and runtime versions should the microservices use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Target repository versions",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Spring Boot 3.x",
+          "label": "Spring Boot 3.x"
+        },
+        {
+          "value": "Spring Boot 4.0",
+          "label": "Spring Boot 4.0"
+        },
+        {
+          "value": "Target repository versions",
+          "label": "Use versions identified in the target repository"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API compatibility policy",
+      "question": "Which existing API contract preservation policy should apply?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "must preserve",
+      "default": "must preserve",
+      "prefilled": true,
+      "prefilled_value": "must preserve",
+      "answer": {
+        "value": "must preserve",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must preserve",
+          "label": "Preserve all existing endpoints, payloads, and status codes"
+        },
+        {
+          "value": "can break with versioning",
+          "label": "Allow new versioned routes and deprecation of old routes"
+        },
+        {
+          "value": "can break",
+          "label": "No existing clients require compatibility; allow redesign"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Database migration strategy",
+      "question": "How should users, exams, attempts, and results be moved between the PostgreSQL/Drizzle source and the target Spring schema?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "TBD / assess in research phase",
+      "default": "TBD / assess in research phase",
+      "prefilled": true,
+      "prefilled_value": "TBD / assess in research phase",
+      "answer": {
+        "value": "TBD / assess in research phase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "in-place",
+          "label": "In-place migration on the source database"
+        },
+        {
+          "value": "dual-write",
+          "label": "Dual-write and synchronization during transition"
+        },
+        {
+          "value": "new schema",
+          "label": "Clean target schema with staged ETL/export and import"
+        },
+        {
+          "value": "TBD / assess in research phase",
+          "label": "Defer the migration approach to worker-led research"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication framework",
+      "question": "Which authentication and authorization approach should the Spring Auth service use?",
+      "importance": "recommended",
+      "impact": 5,
+      "recommended": "Target repository Auth service",
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Target repository Auth service",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing auth mechanism",
+          "label": "Preserve the existing authentication mechanism"
+        },
+        {
+          "value": "Spring Security",
+          "label": "Spring Security"
+        },
+        {
+          "value": "Target repository Auth service",
+          "label": "Use the target repository Auth service conventions"
+        },
+        {
+          "value": "Worker assessment",
+          "label": "Worker assessment"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "Performance and availability targets",
+      "question": "What latency, throughput, and availability targets must the migrated services meet?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": null,
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "The system should support concurrent students accessing and taking examinations, particularly during synchronized exam start and submission periods. Prioritize efficient API response times, database connection pooling, optimized queries, horizontal scalability, fault tolerance, timeout handling, idempotent submissions and reliable service communication.\n\nUse a preliminary target of 95% of normal API requests completing within 500 ms, excluding heavy operations, and exam submission requests completing reliably within 2 seconds under normal test load. Target 99.9% service availability as a design objective. Validate all targets through load and stress testing; do not claim performance results without measured test evidence. Document achievable capacity and bottlenecks based on actual testing.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of done",
+      "question": "What specific outcome defines successful completion of this rewrite?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "answer": {
+        "value": "feature parity with the current system; all existing user-facing behaviors preserved",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Explicit exclusions",
+      "question": "What components, pages, services, integrations, or behaviors must remain untouched or be excluded?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "Do not:\n- Delete or replace the existing working project.\n- Rebuild the application from scratch unnecessarily.\n- Remove existing functionality, routes, APIs or integrations without approval.\n- Destructively modify, reset or delete existing database data.\n- Change existing ports, environment variables, service names or infrastructure unnecessarily.\n- Introduce a duplicate Auth Service, API Gateway, database or microservice.\n- Replace existing frontend architecture without a technical justification.\n- Use mock or hardcoded dashboard metrics in place of real backend data.\n- Expose passwords, JWT secrets, correct answers, unauthorized marks or sensitive information.\n- Allow students to access admin endpoints or other students' records.\n- Allow submissions after the server-authoritative deadline.\n- Reopen completed exams or permit duplicate submissions improperly.\n- Make unrelated changes outside the rewrite scope.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Test suite policy",
+      "question": "How should existing tests be handled during the rewrite?",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "must pass",
+      "default": "must pass",
+      "prefilled": true,
+      "prefilled_value": "must pass",
+      "answer": {
+        "value": "must pass",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must pass",
+          "label": "All existing tests must pass with zero migration regressions"
+        },
+        {
+          "value": "can rewrite",
+          "label": "Existing tests may be replaced with equivalent coverage"
+        },
+        {
+          "value": "ignore",
+          "label": "The existing suite is outdated and new tests may be written from scratch"
+        },
+        {
+          "value": "partial",
+          "label": "Only selected suites must pass; specify them in Other"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Rewrite output location",
+      "question": "Where should the rewritten project be staged so the existing workspace and data are preserved?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "updated eduaccess-new sibling directory",
+      "default": "new sibling directory: <project-name>-new",
+      "prefilled": true,
+      "prefilled_value": "updated eduaccess-new sibling directory",
+      "answer": {
+        "value": "updated eduaccess-new sibling directory",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "updated eduaccess-new sibling directory",
+          "label": "New sibling directory: updated eduaccess-new"
+        },
+        {
+          "value": "in-place",
+          "label": "Rewrite in the current workspace in place"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional constraints",
+      "question": "Are there any additional requirements, exclusions, dependencies, compliance rules, or operational constraints not covered above?",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "Safe staging and preservation of the existing workspace and data; migrate existing users, exams, attempts, and results; treat cross-architecture data movement as risky and proceed as far as safely possible.",
+      "answer": {
+        "value": "The existing EduAccess project is partially implemented and must be treated as the source of truth. Before making any changes, thoroughly inspect the repository, frontend, backend microservices, API contracts, database schema, authentication/security configuration, Docker configuration, environment files, ports, dependencies and current functionality.\n\nWork incrementally and provide an implementation plan before making major changes.\n\nPreserve all existing working functionality and data. The original workspace must remain untouched. Implement the rewrite in the new sibling directory `updated eduaccess-new`.\n\nThe project should maintain its distributed microservice architecture, including Auth Service, Exam Service, Submission Service, Evaluation Service, API Gateway, Eureka Service Discovery, PostgreSQL and frontend, wherever these components already exist.\n\nMaintain compatibility with the existing API contracts, authentication flow and frontend integrations unless changes are approved.\n\nUse secure environment-variable-based configuration. Never hardcode secrets, passwords, JWT signing keys, database credentials or production tokens. Do not commit `.env` files or sensitive information.\n\nEnsure proper role-based access control, secure password hashing, JWT validation, input validation, ownership checks, server-side exam timing, deadline enforcement, reliable submissions, duplicate protection and correct-answer protection.\n\nAvoid destructive database changes. Research, document and obtain approval for the migration strategy before migrating existing data.\n\nReuse existing dependencies, conventions and components where appropriate. Avoid unnecessary framework upgrades, duplicate services, redundant dependencies and architectural rewrites.\n\nThe implementation must be responsive, accessible, maintainable, testable and suitable for deployment. Document setup and execution instructions, architecture, environment variables, database migrations, API contracts, testing steps, deployment requirements, known limitations and rollback procedures.\n\nAfter implementation, provide a clear summary of files changed, features completed, database changes, tests executed and their results, commands to run the application, and any outstanding issues. Do not claim a feature, test, migration or performance target is complete unless it has actually been implemented and verified.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    }
+  ]
+}

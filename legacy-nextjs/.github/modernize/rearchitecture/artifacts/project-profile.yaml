@@ -1,0 +1,40 @@
+﻿project:
+  scope_path: "."
+  loc: 5490
+  languages: ["JavaScript/TypeScript"]
+  git: false
+  structure:
+    src: "Next.js application source tree"
+    .github/modernize/rearchitecture: "Coordinator artifacts"
+  notes: "EduAccess current workspace is a single Next.js 16 / React 19 monolith using Drizzle and PostgreSQL. User requests replacing it with the Vite dashboard and Spring microservices from Tarun-2007/Eduacess_global (main), preserving and migrating users, exams, attempts, and results. Target repo needs staging; source workspace and data must not be discarded."
+assessment:
+  change_type: rewrite
+  rationale: |
+    The requested replacement crosses from a Next.js/Drizzle monolith to a Vite React frontend and Spring-based microservices (Eureka, API Gateway, auth, exam, submission, evaluation). This is a cross-architecture rewrite with explicit legacy-data migration requirements.
+  transformations:
+    - fromStack: "Next.js / React / Drizzle / PostgreSQL"
+      fromStackVersion: "Next.js 16, React 19"
+      toStack: "Vite React dashboard / Spring microservices"
+      toStackVersion: null
+  grouping_needed: false
+  deep_planning: true
+progress_sync:
+  run_id: "b8da1c96-5634-4ff1-b0ff-a7b381a1a765"
+  grouping_mode: none
+  execution_mode: null
+  plan_start_time: "2026-11-28T22:46:19Z"
+  plan_completed_time: null
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: null
+  completed_phases: 0
+  total_modules: 1
+  completed_modules: 0
+  total_tasks: null
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false
+

@@ -8,3 +8,4 @@ Use the frontend README for dashboard setup and the backend README for service s
 main contains both folders. The frontend and backend branches are component-only subtree branches.
 
 No legacy database records have been migrated.
+The current Next.js source is retained under legacy-nextjs/ for migration reference; it is not part of the Vite/Spring runtime.
