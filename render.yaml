@@ -41,6 +41,153 @@ services:
       - key: DB_SCHEMA
         value: auth
 
+  - type: web
+    name: eduaccess-exam-demo
+    runtime: docker
+    branch: backend
+    rootDir: ./exam-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: password
+      - key: DB_SCHEMA
+        value: exam
+      - key: DEMO_SEED
+        value: "true"
+      - fromGroup: eduaccess-demo-internal
+
+  - type: web
+    name: eduaccess-submission-demo
+    runtime: docker
+    branch: backend
+    rootDir: ./submission-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+      - key: EVALUATION_SERVICE_URL
+        value: https://eduaccess-evaluation-demo.onrender.com
+      - key: DB_HOST
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: password
+      - key: DB_SCHEMA
+        value: submission
+      - fromGroup: eduaccess-demo-internal
+
+  - type: web
+    name: eduaccess-evaluation-demo
+    runtime: docker
+    branch: backend
+    rootDir: ./evaluation-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+      - key: EXAM_SERVICE_URL
+        value: https://eduaccess-exam-demo.onrender.com
+      - key: DB_HOST
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: password
+      - key: DB_SCHEMA
+        value: evaluation
+      - fromGroup: eduaccess-demo-internal
+
+  - type: web
+    name: eduaccess-api-gateway-demo
+    runtime: docker
+    branch: backend
+    rootDir: ./api-gateway
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+      - key: FRONTEND_ORIGIN
+        value: https://frontend-mu-rouge-74.vercel.app
+      - key: AUTH_SERVICE_URL
+        value: https://eduaccess-auth-demo.onrender.com
+      - key: EXAM_SERVICE_URL
+        value: https://eduaccess-exam-demo.onrender.com
+      - key: SUBMISSION_SERVICE_URL
+        value: https://eduaccess-submission-demo.onrender.com
+      - key: EVALUATION_SERVICE_URL
+        value: https://eduaccess-evaluation-demo.onrender.com
+      - key: JWT_SECRET
+        fromService:
+          name: eduaccess-auth-demo
+          type: web
+          envVarKey: JWT_SECRET
+      - fromGroup: eduaccess-demo-internal
+
 databases:
   - name: eduaccess-demo-db
     databaseName: eduaccess
@@ -48,3 +195,9 @@ databases:
     postgresMajorVersion: "17"
     plan: free
     region: singapore
+
+envVarGroups:
+  - name: eduaccess-demo-internal
+    envVars:
+      - key: INTERNAL_SERVICE_TOKEN
+        generateValue: true

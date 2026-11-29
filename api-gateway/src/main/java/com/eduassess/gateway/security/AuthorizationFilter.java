@@ -52,7 +52,7 @@ public final class AuthorizationFilter implements GlobalFilter, Ordered {
         if (path.startsWith("/exam-service/internal/")) {
             return reject(exchange, HttpStatus.NOT_FOUND, "Not found");
         }
-        if (path.equals("/actuator/health") || isPublicAuth(method, path)) {
+        if (path.equals("/health") || path.equals("/actuator/health") || isPublicAuth(method, path)) {
             return chain.filter(exchange);
         }
 
