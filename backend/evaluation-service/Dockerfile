@@ -1,4 +1,4 @@
-﻿FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /workspace
 COPY pom.xml .
 COPY src ./src
@@ -10,5 +10,5 @@ WORKDIR /app
 RUN useradd --system --uid 10001 appuser
 COPY --from=build --chown=appuser:appuser /workspace/app.jar /app/app.jar
 USER appuser
-EXPOSE 8080
+EXPOSE 8084
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=70", "-jar", "/app/app.jar"]
