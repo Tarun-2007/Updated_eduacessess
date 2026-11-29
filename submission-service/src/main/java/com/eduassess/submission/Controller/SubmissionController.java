@@ -11,76 +11,44 @@ import java.util.List;
 @RestController
 @RequestMapping("/submissions")
 public class SubmissionController {
-
     private final SubmissionService submissionService;
 
     public SubmissionController(SubmissionService submissionService) {
         this.submissionService = submissionService;
     }
 
-    // Create submission
     @PostMapping
     public ResponseEntity<Submission> createSubmission(
-            @RequestBody Submission submission) {
-
-        Submission result =
-                submissionService.createSubmission(submission);
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(result);
+            @RequestBody Submission submission,
+            @RequestHeader("X-Authenticated-Email") String authenticatedEmail) {
+        submission.setStudentEmail(authenticatedEmail);
+        Submission result = submissionService.createSubmission(submission);
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
-    // Get all submissions
     @GetMapping
     public ResponseEntity<List<Submission>> getAllSubmissions() {
-
-        return ResponseEntity.ok(
-                submissionService.getAllSubmissions()
-        );
+        return ResponseEntity.ok(submissionService.getAllSubmissions());
     }
 
-    // Get submission by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Submission> getSubmissionById(
-            @PathVariable Long id) {
-
-        return ResponseEntity.ok(
-                submissionService.getSubmissionById(id)
-        );
+    public ResponseEntity<Submission> getSubmissionById(@PathVariable Long id) {
+        return ResponseEntity.ok(submissionService.getSubmissionById(id));
     }
 
-    // Get submissions by student
     @GetMapping("/student/{studentEmail}")
-    public ResponseEntity<List<Submission>> getByStudent(
-            @PathVariable String studentEmail) {
-
-        return ResponseEntity.ok(
-                submissionService
-                        .getSubmissionsByStudent(studentEmail)
-        );
+    public ResponseEntity<List<Submission>> getByStudent(@PathVariable String studentEmail) {
+        return ResponseEntity.ok(submissionService.getSubmissionsByStudent(studentEmail));
     }
 
-    // Get submissions by exam
     @GetMapping("/exam/{examId}")
-    public ResponseEntity<List<Submission>> getByExam(
-            @PathVariable Long examId) {
-
-        return ResponseEntity.ok(
-                submissionService
-                        .getSubmissionsByExam(examId)
-        );
+    public ResponseEntity<List<Submission>> getByExam(@PathVariable Long examId) {
+        return ResponseEntity.ok(submissionService.getSubmissionsByExam(examId));
     }
 
-    // Delete submission
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteSubmission(
-            @PathVariable Long id) {
-
+    public ResponseEntity<String> deleteSubmission(@PathVariable Long id) {
         submissionService.deleteSubmission(id);
-
-        return ResponseEntity.ok(
-                "Submission deleted successfully"
-        );
+        return ResponseEntity.ok("Submission deleted successfully");
     }
 }

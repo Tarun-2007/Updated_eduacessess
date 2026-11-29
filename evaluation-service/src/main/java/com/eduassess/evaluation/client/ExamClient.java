@@ -34,12 +34,7 @@ public class ExamClient {
 
         ServiceInstance instance = instances.get(0);
 
-        String url =
-                "http://localhost:"
-                        + instance.getPort()
-                        + "/exams/"
-                        + examId
-                        + "/questions";
+        String url = instance.getUri().resolve("/internal/exams/" + examId + "/questions").toString();
 
         System.out.println(
                 "Evaluation Service calling Exam Service: "

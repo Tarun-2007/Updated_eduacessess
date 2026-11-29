@@ -38,10 +38,7 @@ public class EvaluationClient {
         ServiceInstance instance =
                 instances.get(0);
 
-        String evaluationUrl =
-                "http://localhost:"
-                        + instance.getPort()
-                        + "/evaluations/auto";
+        String evaluationUrl = instance.getUri().resolve("/evaluations/auto").toString();
 
         System.out.println(
                 "Calling Evaluation Service at: "
