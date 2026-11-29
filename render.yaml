@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: eduaccess-auth-demo
+    runtime: docker
+    branch: backend
+    rootDir: ./auth-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /auth-service/health
+    envVars:
+      - key: SERVER_SERVLET_CONTEXT_PATH
+        value: /auth-service
+      - key: EUREKA_CLIENT_ENABLED
+        value: "false"
+      - key: FRONTEND_ORIGIN
+        value: https://frontend-mu-rouge-74.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: eduaccess-demo-db
+          property: password
+      - key: DB_SCHEMA
+        value: auth
+
+databases:
+  - name: eduaccess-demo-db
+    databaseName: eduaccess
+    user: eduaccess
+    postgresMajorVersion: "17"
+    plan: free
+    region: singapore
