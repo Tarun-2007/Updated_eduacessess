@@ -1,4 +1,4 @@
-﻿package com.eduassess.auth.controller;
+package com.eduassess.auth.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
